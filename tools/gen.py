@@ -203,7 +203,7 @@ def resolve_op(category: str, targets: dict[str, str]) -> str:
 def opcode_table(ops: list[dict], rows=range(16), cols=range(16), css="opcodes") -> str:
     """Links are written as href="op:CATEGORY"; hooks.py turns them into relative URLs."""
     categories = opcodes()["categories"]
-    lines = ['<div class="scroll">', f'<table class="{css}">', "<thead>",
+    lines = ['<div class="scroll" data-search-exclude>', f'<table class="{css}">', "<thead>",
              "<tr><td></td>" + "".join(f'<th scope="col">x{x:x}</th>' for x in cols) + "</tr>",
              "</thead>", "<tbody>"]
     for y in rows:
