@@ -1,5 +1,15 @@
-# Timing data for the instruction diagrams, one table per op id.
-# Phase 1 holds only the style guide samples; Phase 2a replaces this with all 101 instructions.
+# Timing data for the instruction diagrams, one table per op id, in the order of the pages.
+# Labels are Typst markup; "U" means unknown.
+# Not complete yet: covers the converted pages and the style guide samples.
+
+[LD_r_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["`r` ← `r'`"]
+misc_op = ["U"]
 
 [LD_r_n]
 duration = 2
@@ -8,6 +18,159 @@ addr = ["PC", "PC"]
 data = ["Z ← mem", "IR ← mem"]
 idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
 alu_op = ["U", "`r` ← Z"]
+misc_op = ["U", "U"]
+
+[LD_r_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← Z"]
+misc_op = ["U", "U"]
+
+[LD_hl_r]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ["HL", "PC"]
+data = ["mem ← `r`", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[LD_hl_n]
+duration = 3
+mem_rw = ["opcode", "R: `n`", "W: `n`"]
+addr = ["PC", "HL", "PC"]
+data = ["Z ← mem", "mem ← Z", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "U", "U"]
+
+[LD_a_bc]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["BC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← Z"]
+misc_op = ["U", "U"]
+
+[LD_a_de]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["DE", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← Z"]
+misc_op = ["U", "U"]
+
+[LD_bc_a]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ["BC", "PC"]
+data = ["mem ← A", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[LD_de_a]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ["DE", "PC"]
+data = ["mem ← A", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[LD_a_nn]
+duration = 4
+mem_rw = ["opcode", "R: lsb `nn`", "R: msb `nn`", "R: data"]
+addr = ["PC", "PC", "WZ", "PC"]
+data = ["Z ← mem", "W ← mem", "Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "A ← Z"]
+misc_op = ["U", "U", "U", "U"]
+
+[LD_nn_a]
+duration = 4
+mem_rw = ["opcode", "R: lsb `nn`", "R: msb `nn`", "W: data"]
+addr = ["PC", "PC", "WZ", "PC"]
+data = ["Z ← mem", "W ← mem", "mem ← A", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[LDH_a_c]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ['#hex("FF00")+C', "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← Z"]
+misc_op = ["U", "U"]
+
+[LDH_c_a]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ['#hex("FF00")+C', "PC"]
+data = ["mem ← A", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[LDH_a_n]
+duration = 3
+mem_rw = ["opcode", "R: `n`", "R: data"]
+addr = ["PC", '#hex("FF00")+Z', "PC"]
+data = ["Z ← mem", "Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "A ← Z"]
+misc_op = ["U", "U", "U"]
+
+[LDH_n_a]
+duration = 3
+mem_rw = ["opcode", "R: `n`", "W: data"]
+addr = ["PC", '#hex("FF00")+Z', "PC"]
+data = ["Z ← mem", "mem ← A", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "U", "U"]
+
+[LD_a_hld]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["HL ← HL - 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← Z"]
+misc_op = ["U", "U"]
+
+[LD_hld_a]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ["HL", "PC"]
+data = ["mem ← A", "IR ← mem"]
+idu_op = ["HL ← HL - 1", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[LD_a_hli]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["HL ← HL + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← Z"]
+misc_op = ["U", "U"]
+
+[LD_hli_a]
+duration = 2
+mem_rw = ["opcode", "W: data"]
+addr = ["HL", "PC"]
+data = ["mem ← A", "IR ← mem"]
+idu_op = ["HL ← HL + 1", "PC ← PC + 1"]
+alu_op = ["U", "U"]
 misc_op = ["U", "U"]
 
 [RLCA]
