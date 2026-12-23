@@ -4,3 +4,10 @@
 *.swp
 
 /gbctr.pdf
+
+/qa/
+/site/
+/docs/assets/figures/
+/docs/_generated/
+.venv/
+__pycache__/
