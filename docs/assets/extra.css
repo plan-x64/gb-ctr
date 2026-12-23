@@ -175,8 +175,9 @@ figure.listing .highlight { text-align: left; }
 [data-md-color-scheme="slate"] .md-typeset p:has(> img[src*="assets/figures/"]) { padding: .3rem .4rem; }
 
 /* Everything that scrolls sideways shows a shadow at the edge with hidden content. */
-.md-typeset .scroll,
-.md-typeset p:has(> img[src*="assets/figures/"]) {
+.md-typeset .scroll, .md-typeset p:has(> img[src*="assets/figures/"]) { scrollbar-width: thin; }
+/* extra.js sets .scrolls. Shading every box leaves faint lines at fractional edges. */
+.md-typeset .scrolls {
   background-image:
     linear-gradient(to right, var(--card) 40%, transparent),
     linear-gradient(to left, var(--card) 40%, transparent),
@@ -186,7 +187,6 @@ figure.listing .highlight { text-align: left; }
   background-position: left, right, left, right;
   background-repeat: no-repeat;
   background-size: 2rem 100%, 2rem 100%, .5rem 100%, .5rem 100%;
-  scrollbar-width: thin;
 }
 .md-typeset .scroll { --card: var(--md-default-bg-color); margin-inline: auto; max-width: 100%; overflow-x: auto; width: fit-content; }
 .md-typeset .scroll.left { margin-left: 0; }

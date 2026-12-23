@@ -39,6 +39,8 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
 
+extra_javascript:
+  - assets/extra.js
 extra_css:
   - assets/extra.css
 
