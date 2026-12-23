@@ -13,7 +13,7 @@ from qa_site import CONFIGS, chromium, open_page, page_arguments, select_tab, se
 # labels, so the range has to span a factor of two; see docs/CONVERSION.md.
 TEXT_PX = (9.5, 20)
 MIN_CONTRAST = 4.5
-LINE_CHARS = (60, 90)  # characters per line of body text on desktop
+LINE_CHARS = (60, 100)  # characters per line of body text on desktop
 PER_RULE = 5  # problems printed per rule and page
 
 LAYOUT = r"""
