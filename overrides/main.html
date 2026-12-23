@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+
+{% block announce %}{% if config.extra.draft %}<strong>DRAFT!</strong> Revision {{ config.extra.revision }}{% endif %}{% endblock %}

@@ -1,0 +1,306 @@
+/* Styles for the site. docs/_styleguide.md shows every component defined here;
+   docs/CONVERSION.md says when to use which. 1rem = 20px at normal zoom. */
+
+/* --- Colours ------------------------------------------------------------ */
+
+:root {
+  /* Fills that must match the PDF in both schemes; text on them is always dark. */
+  --op-load-8b: #87ceeb;
+  --op-load-16b: #98fb98;
+  --op-alu-8b: #ffd700;
+  --op-alu-16b: #ffc0cb;
+  --op-rotate-shift-bit: #30d5c8;
+  --op-control: #f4a460;
+  --op-misc: #db7093;
+  --op-undefined: #c0c0c0;
+  --fx-inc: #b3b3ff; /* same values as in figures/cpu/fetch-execute-overlap.typ */
+  --fx-ldh: #fffcb3;
+  --fx-rst: #b3ffb3;
+  --fx-nop: #ffb3b3;
+  --on-fill: #111;
+
+  --icon-caveat: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cpath d=%22M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512m-32-352a32 32 0 1 1 64 0 32 32 0 1 1-64 0m-8 64h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-80c-13.3 0-24-10.7-24-24s10.7-24 24-24h24v-64h-24c-13.3 0-24-10.7-24-24s10.7-24 24-24%22/%3E%3C/svg%3E");
+  --icon-speculation: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cpath d=%22M224 0c35.3 0 64 21.5 64 48 0 10.4-4.4 20-12 27.9-6.6 6.9-12 15.3-12 24.9 0 15 12.2 27.2 27.2 27.2H336c26.5 0 48 21.5 48 48v44.8c0 15 12.2 27.2 27.2 27.2 9.5 0 18-5.4 24.9-12 7.9-7.5 17.5-12 27.9-12 26.5 0 48 28.7 48 64s-21.5 64-48 64c-10.4 0-20.1-4.4-27.9-12-6.9-6.6-15.3-12-24.9-12-15 0-27.2 12.2-27.2 27.2V464c0 26.5-21.5 48-48 48h-56.8c-12.8 0-23.2-10.4-23.2-23.2 0-9.2 5.8-17.3 13.2-22.8 11.6-8.7 18.8-20.7 18.8-34 0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34 7.4 5.5 13.2 13.5 13.2 22.8 0 12.8-10.4 23.2-23.2 23.2H48c-26.5 0-48-21.5-48-48V343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2 8.7 11.6 20.7 18.8 34 18.8 26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8-5.5 7.4-13.5 13.2-22.8 13.2C10.4 256 0 245.6 0 232.8V176c0-26.5 21.5-48 48-48h108.8c15 0 27.2-12.2 27.2-27.2 0-9.5-5.4-18-12-24.9-7.5-7.9-12-17.5-12-27.9 0-26.5 28.7-48 64-48%22/%3E%3C/svg%3E");
+  --icon-warning: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cpath d=%22M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512m0-192a32 32 0 1 0 0 64 32 32 0 1 0 0-64m0-192c-18.2 0-32.7 15.5-31.4 33.7l7.4 104c.9 12.6 11.4 22.3 23.9 22.3 12.6 0 23-9.7 23.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z%22/%3E%3C/svg%3E");
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #2f4b66;
+  --md-primary-fg-color--light: #467ba9;
+  --md-primary-fg-color--dark: #22384d;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #000000de;
+  --md-typeset-a-color: #1f5f93;
+  --md-accent-fg-color: #dc143c;
+  --md-code-bg-color: #f5f6f8;
+  --rule: #3b3f45;
+  --unimpl: #d3d3d3;
+  --gbc: #ffffed;
+  --caveat-bg: #ffe4e1;
+  --speculation-bg: #f0ffff;
+  --warning-bg: #fffacd;
+  --bits-bank1: #0000ff4c;
+  --bits-bank2: #ff00004c;
+  --bits-addr: #00ff004c;
+  --bits-pass: #00000019;
+  --shade: #0003;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --md-typeset-a-color: #82b8e6;
+  --md-accent-fg-color: #ff8a9d;
+  --rule: #7c8594;
+  --unimpl: #5a606b;
+  --gbc: #4a4726;
+  --caveat-bg: #3f1d28;
+  --speculation-bg: #1b3044;
+  --warning-bg: #3b3518;
+  --bits-bank1: #5a5aff80;
+  --bits-bank2: #ff505080;
+  --bits-addr: #2fae2f80;
+  --bits-pass: #ffffff2b;
+  --shade: #000a;
+}
+
+/* --- Typography --------------------------------------------------------- */
+
+.md-typeset h1 { color: inherit; font-size: 1.6rem; font-weight: 700; letter-spacing: 0; margin-bottom: 1.2rem; }
+.md-typeset h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0; margin-top: 2.2rem; }
+.md-typeset h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin-top: 1.8rem; }
+.md-typeset h4 { font-size: .8rem; font-weight: 700; letter-spacing: 0; }
+
+/* Inline code is plain monospace text at body size, as in the PDF: numbers such as
+   0xFF04 occur in almost every sentence, and chips would make the text spotty. */
+.md-typeset code { font-size: 1em; }
+.md-typeset :not(pre) > code { background: none; padding: 0; color: inherit; }
+.md-typeset a > code { color: inherit; }
+.md-typeset pre > code { font-size: .75rem; line-height: 1.45; }
+.md-typeset :is(h1, h2, h3, h4) code { font-size: 1.04em; }
+/* A sequence such as 0x0000-0x7FFF stays on one line. */
+.md-typeset :is(p, li, dd, td, th, figcaption) > code { white-space: nowrap; }
+
+/* Pages that hide a sidebar for a wide table keep a readable line length. */
+.md-main:has(.md-sidebar--secondary[hidden]) .md-typeset > :is(p, ul, ol, dl, .admonition, .highlight) { max-width: 34.4rem; }
+
+.md-header__button.md-logo img { filter: invert(1); }
+.md-banner { background: #ffd700; color: #111; }
+.md-banner__inner { font-size: .65rem; margin: .3rem auto; text-align: center; }
+
+.titlepage { text-align: center; }
+.titlepage h1 { margin-top: 1rem; }
+.titlepage small { display: block; margin-top: 2rem; }
+.md-typeset:has(.titlepage) > h1 { display: none; }
+
+/* --- Admonitions -------------------------------------------------------- */
+
+.md-typeset .admonition:is(.caveat, .speculation, .warning) {
+  background: var(--ad-bg);
+  border: .1rem solid var(--ad);
+  border-radius: .3rem;
+  box-shadow: none;
+  color: var(--md-default-fg-color);
+  font-size: inherit;
+  padding: 0 .8rem;
+}
+.md-typeset .admonition:is(.caveat, .speculation, .warning) > .admonition-title {
+  background: var(--ad);
+  border: 0;
+  border-radius: 0;
+  color: var(--ad-title);
+  font-weight: 700;
+  margin: 0 -.8rem;
+  padding: .4rem .8rem .4rem 2.1rem;
+}
+.md-typeset :is(.caveat, .speculation, .warning) > .admonition-title::before {
+  background-color: var(--ad-title);
+  height: .9rem;
+  left: .8rem;
+  -webkit-mask: var(--ad-icon) center / contain no-repeat;
+  mask: var(--ad-icon) center / contain no-repeat;
+  top: 50%;
+  transform: translateY(-50%);
+  width: .9rem;
+}
+.caveat { --ad: #dc143c; --ad-bg: var(--caveat-bg); --ad-title: #fff; --ad-icon: var(--icon-caveat); }
+.speculation { --ad: #467ba9; --ad-bg: var(--speculation-bg); --ad-title: #fff; --ad-icon: var(--icon-speculation); }
+.warning { --ad: #ffd700; --ad-bg: var(--warning-bg); --ad-title: #505050; --ad-icon: var(--icon-warning); }
+
+/* --- Figures ------------------------------------------------------------ */
+
+/* Captions are numbered per page and per kind, like "Figure 2.1" in the PDF. */
+.md-content { counter-reset: figure table register listing; }
+.md-typeset figure { display: block; margin: 1.6rem 0; max-width: none; text-align: center; width: auto; }
+.md-typeset figcaption { font-size: .75rem; font-style: normal; margin: .6rem auto 0; max-width: 34rem; }
+.md-typeset figure.reg figcaption { margin: 0 auto .4rem; }
+figure.fig figcaption { counter-increment: figure; }
+figure.tbl figcaption { counter-increment: table; }
+figure.reg figcaption { counter-increment: register; }
+figure.listing figcaption { counter-increment: listing; }
+figure.fig figcaption::before { content: "Figure " counter(figure) ": "; }
+figure.tbl figcaption::before { content: "Table " counter(table) ": "; }
+figure.reg figcaption::before { content: "Register " counter(register) ": "; }
+figure.listing figcaption::before { content: "Listing " counter(listing) ": "; }
+figure.listing .highlight { text-align: left; }
+
+/* Drawings are never scaled: tools/gen.py gives every SVG its size in px, and the
+   paragraph around the image scrolls when the column is too narrow. */
+.md-typeset p:has(> img[src*="assets/figures/"]) {
+  --card: #fff;
+  background-color: var(--card);
+  border-radius: .2rem;
+  margin-inline: auto;
+  max-width: 100%;
+  overflow-x: auto;
+  width: fit-content;
+}
+.md-typeset img[src*="assets/figures/"] { display: block; max-width: none; }
+[data-md-color-scheme="slate"] .md-typeset p:has(> img[src*="assets/figures/"]) { padding: .3rem .4rem; }
+
+/* Everything that scrolls sideways shows a shadow at the edge with hidden content. */
+.md-typeset .scroll,
+.md-typeset p:has(> img[src*="assets/figures/"]) {
+  background-image:
+    linear-gradient(to right, var(--card) 40%, transparent),
+    linear-gradient(to left, var(--card) 40%, transparent),
+    linear-gradient(to right, var(--shade), transparent),
+    linear-gradient(to left, var(--shade), transparent);
+  background-attachment: local, local, scroll, scroll;
+  background-position: left, right, left, right;
+  background-repeat: no-repeat;
+  background-size: 2rem 100%, 2rem 100%, .5rem 100%, .5rem 100%;
+  scrollbar-width: thin;
+}
+.md-typeset .scroll { --card: var(--md-default-bg-color); margin-inline: auto; max-width: 100%; overflow-x: auto; width: fit-content; }
+
+/* Static drawings (pinouts) scale with the column and get the same white card. */
+.md-typeset img[src*="-pinout.svg"] { height: auto; max-width: 100%; }
+[data-md-color-scheme="slate"] .md-typeset img[src*="-pinout.svg"] { background: #fff; border-radius: .2rem; padding: .4rem; }
+
+/* Two columns that collapse on narrow screens. */
+.md-typeset .cols { display: grid; gap: 0 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.md-typeset .cols > figure { margin: .8rem 0; }
+.md-typeset .sub { font-size: .75rem; margin-top: 0; text-align: center; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- Tables ------------------------------------------------------------- */
+
+/* All tables share the PDF's thin full grid. Markdown tables have no class. */
+.md-typeset table:not([class]),
+.md-typeset table:is(.ruled, .reg, .addrmap, .opcodes, .memmap) {
+  border: .05rem solid var(--rule);
+  border-collapse: separate;
+  border-radius: 0;
+  border-spacing: 0;
+  border-width: .05rem 0 0 .05rem;
+  font-size: .72rem;
+  line-height: 1.4;
+  margin: 0 auto;
+}
+.md-typeset table:not([class]) :is(th, td),
+.md-typeset table:is(.ruled, .reg, .addrmap, .opcodes, .memmap) :is(th, td) {
+  border: 0 solid var(--rule);
+  border-width: 0 .05rem .05rem 0;
+  min-width: 0;
+  padding: .3rem .5rem;
+}
+.md-typeset table:not([class]) tbody tr:hover { background: none; box-shadow: none; }
+.md-typeset table th { font-weight: 700; text-align: left; }
+.md-typeset table:is(.reg, .addrmap, .opcodes, .memmap) :is(th, td) { text-align: center; vertical-align: middle; }
+/* Long unbreakable values, e.g. file hashes. */
+.md-typeset table.long { font-size: .6rem; }
+
+/* Register definition: eight equal columns, always on one line. */
+.md-typeset figure.reg .scroll { width: 100%; }
+.md-typeset table.reg { font-family: var(--md-code-font-family); font-size: .7rem; min-width: 32rem; table-layout: fixed; width: 100%; }
+.md-typeset table.reg td { padding: .25rem .1rem; white-space: nowrap; }
+.md-typeset :is(td.unimpl, td.unmapped) { background: var(--unimpl); }
+
+/* Physical address mapping (MBC chapters): no line between the first two header rows. */
+.md-typeset table.addrmap tr:first-child > * { border-bottom: 0; padding-bottom: 0; }
+
+/* Worked examples with coloured bit groups, and other tables without lines. */
+.md-typeset table:is(.bits, .plain) { border-collapse: collapse; font-size: .8rem; }
+.md-typeset table:is(.bits, .plain) :is(th, td) { padding: .3rem 1rem .3rem 0; vertical-align: middle; }
+.md-typeset table.bits { margin: 1rem 0; }
+.md-typeset table.bits td:nth-child(2) { font-family: var(--md-code-font-family); text-align: right; white-space: nowrap; }
+.md-typeset table.bits td:nth-child(3) { white-space: nowrap; }
+.md-typeset table.bits span { display: inline-block; padding: .1rem 0; white-space: pre; }
+span.bank1 { background: var(--bits-bank1); }
+span.bank2 { background: var(--bits-bank2); }
+span.addr { background: var(--bits-addr); }
+span.pass { background: var(--bits-pass); }
+
+/* Cells coloured like the fetch/execute overlap diagram. */
+.md-typeset td.fx-inc { background: var(--fx-inc); }
+.md-typeset td.fx-ldh { background: var(--fx-ldh); }
+.md-typeset td.fx-rst { background: var(--fx-rst); }
+.md-typeset td.fx-nop { background: var(--fx-nop); }
+.md-typeset table.plain td[class^="fx-"] { color: var(--on-fill); font-family: var(--md-code-font-family); padding: .3rem .5rem; }
+
+/* Opcode tables. The first column stays in place while the table scrolls. */
+.md-typeset table.opcodes { font-family: var(--md-code-font-family); font-size: .55rem; font-weight: 700; table-layout: fixed; width: 100%; }
+.md-typeset .scroll:has(> table:is(.opcodes, .memmap)) { width: 100%; }
+.md-typeset table.opcodes :is(th, td) { padding: 0; }
+.md-typeset table.opcodes :is(th, thead td) { height: 1.5rem; }
+.md-typeset table.opcodes tr > :first-child { width: 1.7rem; }
+.md-typeset table.opcodes a { color: var(--on-fill); display: block; padding: .4rem 0; white-space: nowrap; }
+.md-typeset table.opcodes a:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 .1rem var(--on-fill); outline: 0; }
+.md-typeset table.opcodes tr > :not(:first-child) { min-width: 3.2rem; }
+.op-load_8b { background: var(--op-load-8b); }
+.op-load_16b { background: var(--op-load-16b); }
+.op-alu_8b { background: var(--op-alu-8b); }
+.op-alu_16b { background: var(--op-alu-16b); }
+.op-rotate_shift_bit { background: var(--op-rotate-shift-bit); }
+.op-control { background: var(--op-control); }
+.op-misc { background: var(--op-misc); }
+.op-undefined { background: var(--op-undefined); }
+
+.md-typeset .legend { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 1em 0; max-width: none; padding: 0; }
+.md-typeset .legend > span { border: .05rem solid var(--rule); color: var(--on-fill); font-size: .75rem; padding: .2rem .5rem; }
+
+/* Memory map tables. */
+.md-typeset table.memmap { font-size: .65rem; min-width: 46rem; table-layout: fixed; width: 100%; }
+.md-typeset table.memmap :is(th, td) { padding: .15rem .3rem; white-space: nowrap; }
+.md-typeset table.memmap tr > :first-child { font-weight: 400; text-align: left; width: 7.2rem; }
+.md-typeset table.memmap small { font-size: .55rem; opacity: 1; }
+.md-typeset table.memmap :is(thead, tfoot) th { font-weight: 400; }
+.md-typeset table.memmap .gbc { background: var(--gbc); }
+
+.md-typeset table:is(.opcodes, .memmap) tr > :first-child { background-color: var(--md-default-bg-color); left: 0; position: sticky; z-index: 1; }
+.md-typeset table.memmap tr > .gbc:first-child { background-color: var(--gbc); }
+
+/* --- Term lists ---------------------------------------------------------- */
+
+/* Definition lists are two aligned columns: register bits, legends, subsystems. */
+.md-typeset dl { column-gap: 1rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 1em 0; row-gap: .5rem; }
+.md-typeset dt { font-weight: 700; grid-column: 1; }
+.md-typeset dd { grid-column: 2; margin: 0; }
+.md-typeset dd > :first-child { margin-top: 0; }
+.md-typeset dd > :last-child { margin-bottom: 0; }
+
+/* --- Instructions -------------------------------------------------------- */
+
+.md-typeset :is(h2, h3)[id^="op-"] {
+  border-top: .05rem solid var(--md-default-fg-color--lightest);
+  font-size: 1rem;
+  margin: 2.4rem 0 .8rem;
+  padding-top: 1.2rem;
+}
+.md-typeset .facts > dl { grid-template-columns: max-content minmax(0, 1.2fr) max-content minmax(0, 1fr); row-gap: .2rem; }
+.md-typeset .facts :is(dt, dd) { grid-column: auto; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .facts > dl { grid-template-columns: max-content minmax(0, 1fr); }
+}
+/* Diagrams of an entry start at the left edge, so that they line up with each other. */
+.md-typeset .tabbed-content p:has(> img[src*="assets/figures/"]),
+.md-typeset :is(h2, h3)[id^="op-"] ~ p:has(> img[src*="assets/figures/"]) { margin-inline: 0; }
+.md-typeset .tabbed-labels > label { font-size: .7rem; }
+.md-typeset .cc { font-style: italic; margin-bottom: 0; }
+.md-typeset .cc + p { margin-top: .2rem; }

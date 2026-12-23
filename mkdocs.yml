@@ -1,0 +1,140 @@
+site_name: "GB: Complete Technical Reference"
+site_author: gekkio
+copyright: >-
+  <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> gekkio.
+  Game Boy is a trademark of Nintendo Co., Ltd.
+  This document is not affiliated with or endorsed by Nintendo Co., Ltd.
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/gbctr.svg
+  favicon: assets/images/gbctr.svg
+  font:
+    text: Noto Sans
+    code: Anonymous Pro
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link
+    - search.highlight
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - assets/extra.css
+
+# extra.draft and extra.revision are set by hooks.py (GBCTR_DRAFT, GBCTR_REVISION).
+hooks:
+  - hooks.py
+
+watch:
+  - figures
+  - tools/gen.py
+  - opcodes.toml
+  - code-snippets
+  - hooks.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      default_lang: text
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: [!relative $config_dir]
+      check_paths: true
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+exclude_docs: |
+  /CONVERSION.md
+  /_generated/
+
+# Built, but reachable only by URL.
+not_in_nav: |
+  /_styleguide.md
+  /_styleguide-wide.md
+
+nav:
+  - Home:
+      - Home: index.md
+      - Preface: preface.md
+      - How to read this document: how-to-read.md
+  - Console architecture:
+      - Introduction to console architecture: console/intro.md
+      - Clocks: console/clocks.md
+      - Memory buses: console/memory-buses.md
+  - Sharp SM83 CPU core:
+      - Introduction to the Sharp SM83 CPU core: cpu/intro.md
+      - Simple CPU core model: cpu/simple-model.md
+      - CPU core timing: cpu/timing.md
+      - Sharp SM83 instruction set:
+          - Overview: cpu/instruction-set/index.md
+          - 8-bit load instructions: cpu/instruction-set/8-bit-loads.md
+          - 16-bit load instructions: cpu/instruction-set/16-bit-loads.md
+          - 8-bit arithmetic and logical instructions: cpu/instruction-set/8-bit-arithmetic.md
+          - 16-bit arithmetic instructions: cpu/instruction-set/16-bit-arithmetic.md
+          - Rotate, shift, and bit operation instructions: cpu/instruction-set/rotate-shift-bit.md
+          - Control flow instructions: cpu/instruction-set/control-flow.md
+          - Miscellaneous instructions: cpu/instruction-set/misc.md
+  - SoC peripherals and features:
+      - Boot ROM: peripherals/boot-rom.md
+      - DMA (Direct Memory Access): peripherals/dma.md
+      - PPU (Picture Processing Unit): peripherals/ppu.md
+      - Port P1 (Joypad, Super Game Boy communication): peripherals/p1.md
+      - Serial communication: peripherals/serial.md
+  - Game cartridges:
+      - Introduction to game cartridges: cartridges/intro.md
+      - MBC1 mapper chip: cartridges/mbc1.md
+      - MBC2 mapper chip: cartridges/mbc2.md
+      - MBC3 mapper chip: cartridges/mbc3.md
+      - MBC30 mapper chip: cartridges/mbc30.md
+      - MBC5 mapper chip: cartridges/mbc5.md
+      - MBC6 mapper chip: cartridges/mbc6.md
+      - MBC7: cartridges/mbc7.md
+      - HuC-1 mapper chip: cartridges/huc1.md
+      - HuC-3 mapper chip: cartridges/huc3.md
+      - MMM01: cartridges/mmm01.md
+      - TAMA5: cartridges/tama5.md
+  - Appendices:
+      - Instruction set tables: appendix/opcode-tables.md
+      - Memory map tables: appendix/memory-map.md
+      - Game Boy external bus: appendix/external-bus.md
+      - Chip pinouts: appendix/pinouts.md
+  - Bibliography: references.md
