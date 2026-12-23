@@ -34,6 +34,15 @@
 #{
   import timing: diagram, clock as c, data as d, either as e, high as h, low as l, unknown as u, undefined as x, high_impedance as z
 
+  fig("idle", bus-diagram(
+    addr: (u(10),),
+    rd: (e(1), l(9),),
+    wr: (h(10),),
+    a15: (e(1), h(8), e(1),),
+    cs: (e(1), h(8), e(1),),
+    data: (x(1), z(9),),
+  ))
+
   fig("cpu-read-a", bus-diagram(
     addr: (u(2), d(7, "addr"), u(1),),
     rd: (e(1), l(9),),
@@ -52,5 +61,59 @@
     cs: (e(1), h(2), l(6), e(1),),
     data: (x(1), z(2), d(6, "data"), z(1)),
     sampling-edge: true,
+  ))
+
+  fig("cpu-read-c", bus-diagram(
+    addr: (u(2), d(7, "addr"), u(1),),
+    rd: (e(1), l(9),),
+    wr: (h(10),),
+    a15: (e(1), h(8), e(1),),
+    cs: (e(1), h(8), e(1),),
+    data: (x(1), z(9),),
+  ))
+
+  fig("cpu-write-a", bus-diagram(
+    addr: (u(2), d(7, "addr"), u(1),),
+    rd: (e(1), l(1), h(7), l(1),),
+    wr: (h(5), l(3), h(2),),
+    a15: (e(1), h(2), l(6), e(1),),
+    cs: (e(1), h(8), e(1),),
+    data: (x(1), z(4), d(4, "data"), z(1)),
+  ))
+
+  fig("cpu-write-b", bus-diagram(
+    addr: (u(2), d(7, "addr"), u(1),),
+    rd: (e(1), l(1), h(7), l(1),),
+    wr: (h(5), l(3), h(2),),
+    a15: (e(1), h(8), e(1),),
+    cs: (e(1), h(2), l(6), e(1),),
+    data: (x(1), z(4), d(4, "data"), z(1)),
+  ))
+
+  fig("cpu-write-c", bus-diagram(
+    addr: (u(2), d(7, "addr"), u(1),),
+    rd: (e(1), l(9),),
+    wr: (h(10),),
+    a15: (e(1), h(8), e(1),),
+    cs: (e(1), h(8), e(1),),
+    data: (x(1), z(9),),
+  ))
+
+  fig("oam-dma-read-a", bus-diagram(
+    addr: (u(1), d(8, "addr"), u(1),),
+    rd: (e(1), l(9),),
+    wr: (h(10),),
+    a15: (e(1), l(8), e(1),),
+    cs: (e(1), h(8), e(1),),
+    data: (x(1), d(8, "data"), z(1)),
+  ))
+
+  fig("oam-dma-read-b", bus-diagram(
+    addr: (u(1), d(8, "addr"), u(1),),
+    rd: (e(1), l(9),),
+    wr: (h(10),),
+    a15: (e(1), h(8), e(1),),
+    cs: (e(1), l(8), e(1),),
+    data: (x(1), d(8, "data"), z(1)),
   ))
 }

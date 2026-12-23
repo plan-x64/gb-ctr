@@ -199,8 +199,10 @@ figure.listing .highlight { text-align: left; }
 .md-typeset .cols { display: grid; gap: 0 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .md-typeset .cols > figure { margin: .8rem 0; }
 .md-typeset .sub { font-size: .75rem; margin: .3rem 0 0; text-align: center; }
+.md-typeset .cols:has(.sub) + p { margin-top: 1rem; }  /* keep a sub-label closer to its own diagram */
 @media screen and (max-width: 44.984375em) {
   .md-typeset .cols { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .cols > div:has(.sub) + div { margin-top: 1rem; }
 }
 
 /* --- Tables ------------------------------------------------------------- */
