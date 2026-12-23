@@ -340,3 +340,8 @@ span.pass { background: var(--bits-pass); }
 .md-typeset .tabbed-labels > label { font-size: .7rem; }
 .md-typeset .cc { font-style: italic; margin-bottom: 0; }
 .md-typeset .cc + p { margin-top: .2rem; }
+
+/* On narrow screens the copy button covers the end of the first code line. */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset pre > :is(.md-clipboard, .md-code__nav) { display: none; }
+}
