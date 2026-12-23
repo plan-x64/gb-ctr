@@ -1,0 +1,38 @@
+// px-per-pt: 1.0
+#import "/lib/figure.typ": *
+#show: figure-page
+
+#fig("clock-periods", {
+  import timing: diagram, clock as c, data as d, either as e, high as h, low as l, unknown as u, undefined as x, high_impedance as z
+  set text(20pt)
+  diagram(
+    w_scale: 2.0,
+    y_scale: 2.0,
+    (label: "CLK 4 MiHz", wave: (
+      l(1),
+      ..range(5).map((_) => c(1)),
+    )),
+    (label: "Inverted 4 MiHz", wave: (
+      h(1),
+      ..range(5).map((_) => c(1)),
+    )),
+    fg: () => {
+      let rising_color = olive
+      let falling_color = blue
+      import cetz.draw
+      let label(content) = align(center, text(10pt, content))
+      draw.on-layer(-1, {
+        draw.line((2, 7), (2, 8), stroke: (dash: "dashed"))
+        draw.line((6, 7), (6, 8), stroke: (dash: "dashed"))
+        draw.line((10, 7), (10, 8), stroke: (dash: "dashed"))
+        draw.content((4, 7.5), label[period])
+        draw.content((8, 7.5), label[period])
+
+        draw.line((4, -1), (4, -3), stroke: (dash: "dashed"))
+        draw.line((8, -1), (8, -3), stroke: (dash: "dashed"))
+        draw.line((12, -1), (12, -3), stroke: (dash: "dashed"))
+        draw.content((6, -2), label[also\ a period])
+        draw.content((10, -2), label[also\ a period])
+      })
+    }
+  )})

@@ -1,0 +1,38 @@
+# Timing data for the instruction diagrams, one table per op id.
+# Phase 1 holds only the style guide samples; Phase 2a replaces this with all 101 instructions.
+
+[LD_r_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← Z"]
+misc_op = ["U", "U"]
+
+[RLCA]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← rlc A"]
+misc_op = ["U"]
+
+[JP_cc.cc_true]
+duration = 4
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)", "U"]
+addr = ["PC", "PC", '#hex("0000")', "PC"]
+data = ["Z ← mem", "W ← mem", "U", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "cc check", "PC ← WZ", "U"]
+
+[JP_cc.cc_false]
+duration = 3
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)"]
+addr = ["PC", "PC", "PC"]
+data = ["Z ← mem", "W ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "cc check", "U"]
