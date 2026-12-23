@@ -1,0 +1,18 @@
+[project]
+name = "gb-ctr-site"
+version = "0"
+description = "MkDocs site build for GB: Complete Technical Reference"
+requires-python = ">=3.12"
+dependencies = [
+    "mkdocs-material>=9.6,<10",
+]
+
+[dependency-groups]
+qa = [
+    "playwright>=1.49",
+    "pillow>=11",
+    "pypdf>=5",
+]
+
+[tool.uv]
+package = false
