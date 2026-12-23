@@ -353,3 +353,6 @@ span.pass { background: var(--bits-pass); }
 
 /* Citations such as [Pan Docs] stay on one line. */
 .md-typeset a[href*="references/#"] { white-space: nowrap; }
+
+/* The preface sets its caveat in larger type, as in the PDF. */
+.md-typeset .admonition.large > p:not(.admonition-title) { font-size: 1.1rem; line-height: 1.5; }

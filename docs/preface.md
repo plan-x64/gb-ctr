@@ -1,6 +1,6 @@
 # Preface
 
-!!! caveat
+!!! caveat large
 
     IMPORTANT: This document focuses at the moment on 1st and 2nd generation devices (models before the Game Boy Color), and some hardware details are very different in later generations.
 
