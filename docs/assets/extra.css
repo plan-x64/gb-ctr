@@ -237,7 +237,7 @@ figure.listing .highlight { text-align: left; }
 .md-typeset table:is(:not([class]), .ruled) tr > :first-child:not([colspan]) { white-space: nowrap; }
 @media screen and (max-width: 44.984375em) {
   .md-typeset table:is(:not([class]), .ruled) { font-size: .62rem; }
-  .md-typeset table:is(:not([class]), .ruled) :is(th, td) { padding: .25rem .3rem; }
+  .md-typeset table:is(:not([class]), .ruled) :is(th, td) { padding: .25rem .2rem; }
 }
 /* Long unbreakable values, e.g. file hashes. */
 .md-typeset table.long { font-size: .6rem; }
@@ -309,7 +309,7 @@ span.pass { background: var(--bits-pass); }
 .md-typeset table.memmap :is(thead, tfoot) th { font-weight: 400; }
 .md-typeset table.memmap .gbc { background: var(--gbc); }
 
-.md-typeset table:is(.opcodes, .memmap) tr > :first-child { background-color: var(--md-default-bg-color); left: 0; position: sticky; z-index: 1; }
+.md-typeset table:is(.opcodes, .memmap, .long) tr > :first-child { background-color: var(--md-default-bg-color); left: 0; position: sticky; z-index: 1; }
 .md-typeset table.memmap tr > .gbc:first-child { background-color: var(--gbc); }
 
 /* --- Term lists ---------------------------------------------------------- */
@@ -356,3 +356,12 @@ span.pass { background: var(--bits-pass); }
 
 /* The preface sets its caveat in larger type, as in the PDF. */
 .md-typeset .admonition.large > p:not(.admonition-title) { font-size: 1.1rem; line-height: 1.5; }
+
+/* Coloured areas in a drawing would hide the scroll shadow behind it. */
+.md-typeset .scrolls { isolation: isolate; }
+.md-typeset .scrolls > img { mix-blend-mode: multiply; }
+
+/* The words and, or, not and in are keywords, as in the PDF. */
+.md-typeset .highlight .ow { color: var(--md-code-hl-keyword-color); }
+
+.md-typeset table.center :is(th, td) { text-align: center; }

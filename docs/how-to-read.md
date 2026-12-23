@@ -69,7 +69,7 @@ x
 **Middle row legend:**
 
 <div class="scroll left">
-<table class="ruled">
+<table class="ruled center">
 <tr><td><code>VALUE&lt;1:0&gt;</code></td><td>Bits 1 and 0 of VALUE</td></tr>
 <tr><td class="unimpl"></td><td>Unimplemented bit</td></tr>
 <tr><td><code>BIGVAL&lt;7:5&gt;</code></td><td>Bits 7, 6, 5 of BIGVAL</td></tr>
