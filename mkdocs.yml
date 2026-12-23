@@ -110,7 +110,7 @@ nav:
       - Simple CPU core model: cpu/simple-model.md
       - CPU core timing: cpu/timing.md
       - Sharp SM83 instruction set:
-          - Overview: cpu/instruction-set/index.md
+          - Instruction set overview: cpu/instruction-set/index.md
           - 8-bit load instructions: cpu/instruction-set/8-bit-loads.md
           - 16-bit load instructions: cpu/instruction-set/16-bit-loads.md
           - 8-bit arithmetic and logical instructions: cpu/instruction-set/8-bit-arithmetic.md
