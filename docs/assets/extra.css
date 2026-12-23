@@ -365,3 +365,30 @@ span.pass { background: var(--bits-pass); }
 .md-typeset .highlight .ow { color: var(--md-code-hl-keyword-color); }
 
 .md-typeset table.center :is(th, td) { text-align: center; }
+
+/* --- Navigation drawer --------------------------------------------------- */
+
+/* On narrow screens the theme slides each section in as a panel with a back arrow.
+   Open sections in place instead, as the wide sidebar does, so all chapters stay in reach. */
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__toggle ~ .md-nav {
+    background: none; display: grid; grid-template-rows: 0fr; height: auto; opacity: 1; position: static;
+    transform: none; transition: grid-template-rows .25s, visibility 0s .25s; visibility: hidden;
+  }
+  .md-nav--primary .md-nav__link[for="__toc"] ~ .md-nav { display: grid; }
+  .md-nav--primary .md-nav__toggle:checked ~ .md-nav { grid-template-rows: 1fr; transition: grid-template-rows .25s; visibility: visible; }
+  .md-nav--primary .md-nav .md-nav__title { display: none; }
+  .md-nav--primary .md-nav .md-nav__list { background: none; box-shadow: none; min-height: 0; overflow: hidden; }
+  .md-nav--primary .md-nav__title ~ .md-nav__list { scroll-snap-type: none; }
+
+  .md-nav--primary .md-nav__item--nested > .md-nav__link .md-nav__icon::after { transition: transform .25s; }
+  .md-nav--primary .md-nav__toggle:checked ~ .md-nav__link:not([for="__toc"]) .md-nav__icon::after { transform: rotate(90deg); }
+
+  /* Each level is indented, and only the parts are separated by lines. */
+  [dir] .md-nav--primary .md-nav[data-md-level="1"] .md-nav__item > .md-nav__link { padding-left: 1.6rem; }
+  [dir] .md-nav--primary .md-nav[data-md-level="2"] .md-nav__item > .md-nav__link { padding-left: 2.4rem; }
+  [dir] .md-nav--primary .md-nav .md-nav--secondary .md-nav__item > .md-nav__link { font-size: .7rem; padding-left: 3.2rem; }
+  .md-nav--primary .md-nav .md-nav__item { border-top: 0; }
+  .md-nav--primary .md-nav .md-nav__link { padding-block: .4rem; }
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link { font-weight: 700; }
+}
