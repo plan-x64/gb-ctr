@@ -1,6 +1,6 @@
 # Conversion rules
 
-How to turn the Typst chapters into the pages of this site. Every component has a working example in `_styleguide.md` or `_styleguide-wide.md`: copy its Markdown and change the content. This file is not part of the site.
+How the pages of this site are written, and how the Typst chapters of the earlier PDF edition were turned into them. Those sources are no longer in the repository; the last commit that has them is the parent of the one that removed `gbctr.typ`. Every component has a working example in `_styleguide.md` or `_styleguide-wide.md`: copy its Markdown and change the content. This file is not part of the site.
 
 **No content is added, corrected or dropped.** Carry over typos, `TODO` placeholders and empty stub chapters unchanged.
 
@@ -14,14 +14,11 @@ How to turn the Typst chapters into the pages of this site. Every component has 
 | Live preview | `mise run serve` |
 | Screenshots of some pages | `uv run --group qa python tools/shots.py cartridges/mbc1` |
 | Layout lints of some pages | `uv run --group qa python tools/lint_layout.py cartridges/mbc1` |
-| Side-by-side gallery | `uv run --group qa python tools/gallery.py`, then open `qa/gallery.html` |
-| Count checks | `mise run check` (fails until all pages are converted) |
+| Count checks | `mise run check` |
 
-Screenshots and lints use the built `site/`, so build first. The gallery needs the PDF pages from `tools/qa_reference.py`.
+Screenshots and lints use the built `site/`, so build first.
 
-A page is done when the strict build and its lints pass, and you have looked at its screenshots next to the PDF pages in all three configurations.
-
-Remove the `<!-- stub -->` line and the sentence below it when you convert a page. Keep the front matter and the heading ids that are already there.
+A page is done when the strict build and its lints pass, and you have looked at its screenshots in all three configurations.
 
 ## Text
 

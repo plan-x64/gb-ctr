@@ -2,34 +2,14 @@
 typst = "0.15.1"
 uv = "0.14.0"
 
-[tasks.build]
-run = 'typst compile $(mise run -q inputs) gbctr.typ'
-
-[tasks.watch]
-run = 'typst watch --open xdg-open $(mise run -q inputs) gbctr.typ'
-
-# Prints the typst --input flags for the current build. Set GBCTR_DRAFT=false for a release build.
-[tasks.inputs]
-hide = true
-run = '''
-draft=${GBCTR_DRAFT:-true}
-if [ "$draft" = "true" ]; then
-  revision="$(git symbolic-ref --short HEAD 2> /dev/null || echo unknown)-$(git rev-list --count HEAD)[$(git rev-parse --short HEAD)]"
-else
-  revision=$(git rev-list --count main)
-fi
-echo "--input draft=$draft --input revision=$revision"
-'''
-
-# Website (MkDocs)
-
+# Set GBCTR_DRAFT=false for a release build.
 [tasks.site]
 run = 'uv run mkdocs build --strict'
 
 [tasks.serve]
 run = 'uv run mkdocs serve'
 
-# Count and completeness checks; fails until every page is converted.
+# Count and completeness checks.
 [tasks.check]
 run = 'uv run python tools/gen.py --check'
 
@@ -38,6 +18,3 @@ run = 'uv run --group qa python tools/shots.py'
 
 [tasks.lint]
 run = 'uv run --group qa python tools/lint_layout.py'
-
-[tasks.gallery]
-run = 'uv run --group qa python tools/gallery.py'

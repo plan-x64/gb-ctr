@@ -21,7 +21,7 @@ def git(*args: str) -> str:
 
 
 def on_config(config):
-    """Same draft and revision rules as the `inputs` task in mise.toml; both can be overridden."""
+    """Set the draft flag and revision; GBCTR_DRAFT and GBCTR_REVISION override them."""
     draft = os.environ.get("GBCTR_DRAFT", "true") == "true"
     default = (f"{git('rev-parse', '--abbrev-ref', 'HEAD')}-{git('rev-list', '--count', 'HEAD')}"
                f"[{git('rev-parse', '--short', 'HEAD')}]" if draft else git("rev-list", "--count", "main"))
