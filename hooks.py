@@ -3,6 +3,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 from mkdocs.exceptions import PluginError
@@ -26,6 +27,8 @@ def on_config(config):
                f"[{git('rev-parse', '--short', 'HEAD')}]" if draft else git("rev-list", "--count", "main"))
     config.extra["draft"] = draft
     config.extra["revision"] = os.environ.get("GBCTR_REVISION") or default
+    today = date.today()
+    config.extra["date"] = f"{today:%B} {today.day}, {today.year}"
     return config
 
 

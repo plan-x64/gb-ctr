@@ -7,7 +7,7 @@ hide:
 
 <div class="titlepage" markdown>
 
-![Game Boy with a clock hand](assets/images/gbctr.svg){ .titlepage__logo width="180" }
+![Game Boy under a magnifying glass](assets/images/gbctr.svg){ .titlepage__logo width="180" }
 
 # GB: Complete Technical Reference
 

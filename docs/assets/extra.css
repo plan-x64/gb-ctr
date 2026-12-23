@@ -54,6 +54,7 @@
   --md-hue: 215;
   --md-typeset-a-color: #82b8e6;
   --md-accent-fg-color: #ff8a9d;
+  --md-code-bg-color: #14181f;
   --rule: #7c8594;
   --unimpl: #5a606b;
   --gbc: #4a4726;
@@ -61,8 +62,8 @@
   --speculation-bg: #1b3044;
   --warning-bg: #3b3518;
   --bits-bank1: #5a5aff80;
-  --bits-bank2: #ff505080;
-  --bits-addr: #2fae2f80;
+  --bits-bank2: #e03c3c80;
+  --bits-addr: #1f8f1f80;
   --bits-pass: #ffffff2b;
   --shade: #000a;
 }
@@ -87,12 +88,20 @@
 /* Pages that hide a sidebar for a wide table keep a readable line length. */
 .md-main:has(.md-sidebar--secondary[hidden]) .md-typeset > :is(p, ul, ol, dl, .admonition, .highlight) { max-width: 34.4rem; }
 
+/* The permalink must not wrap to a line of its own. */
+.md-typeset .headerlink { position: absolute; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .headerlink { display: none; }
+}
+
 .md-header__button.md-logo img { filter: invert(1); }
 .md-banner { background: #ffd700; color: #111; }
 .md-banner__inner { font-size: .65rem; margin: .3rem auto; text-align: center; }
 
 .titlepage { text-align: center; }
 .titlepage h1 { margin-top: 1rem; }
+[data-md-color-scheme="slate"] .titlepage__logo { filter: invert(1); }
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) { border-color: var(--md-typeset-a-color); color: var(--md-typeset-a-color); }
 .titlepage small { display: block; margin-top: 2rem; }
 .md-typeset:has(.titlepage) > h1 { display: none; }
 
@@ -135,7 +144,11 @@
 /* Captions are numbered per page and per kind, like "Figure 2.1" in the PDF. */
 .md-content { counter-reset: figure table register listing; }
 .md-typeset figure { display: block; margin: 1.6rem 0; max-width: none; text-align: center; width: auto; }
-.md-typeset figcaption { font-size: .75rem; font-style: normal; margin: .6rem auto 0; max-width: 34rem; }
+.md-typeset :is(h2, h3, h4) + figure { margin-top: 1rem; }
+.md-typeset figure p:has(> img) { margin-block: 0; }
+.md-typeset figcaption { text-wrap: balance; font-size: .75rem; font-style: normal; margin: .6rem auto 0; max-width: 34rem; }
+/* A caption with links or code needs the markdown attribute, which adds a paragraph. */
+.md-typeset figcaption p { display: inline; margin: 0; }
 .md-typeset figure.reg figcaption { margin: 0 auto .4rem; }
 figure.fig figcaption { counter-increment: figure; }
 figure.tbl figcaption { counter-increment: table; }
@@ -176,6 +189,7 @@ figure.listing .highlight { text-align: left; }
   scrollbar-width: thin;
 }
 .md-typeset .scroll { --card: var(--md-default-bg-color); margin-inline: auto; max-width: 100%; overflow-x: auto; width: fit-content; }
+.md-typeset .scroll.left { margin-left: 0; }
 
 /* Static drawings (pinouts) scale with the column and get the same white card. */
 .md-typeset img[src*="-pinout.svg"] { height: auto; max-width: 100%; }
@@ -184,7 +198,7 @@ figure.listing .highlight { text-align: left; }
 /* Two columns that collapse on narrow screens. */
 .md-typeset .cols { display: grid; gap: 0 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .md-typeset .cols > figure { margin: .8rem 0; }
-.md-typeset .sub { font-size: .75rem; margin-top: 0; text-align: center; }
+.md-typeset .sub { font-size: .75rem; margin: .3rem 0 0; text-align: center; }
 @media screen and (max-width: 44.984375em) {
   .md-typeset .cols { grid-template-columns: minmax(0, 1fr); }
 }
@@ -211,8 +225,18 @@ figure.listing .highlight { text-align: left; }
   padding: .3rem .5rem;
 }
 .md-typeset table:not([class]) tbody tr:hover { background: none; box-shadow: none; }
-.md-typeset table th { font-weight: 700; text-align: left; }
+.md-typeset table :is(th, td) { text-align: left; }
+.md-typeset table th { font-weight: 700; }
 .md-typeset table:is(.reg, .addrmap, .opcodes, .memmap) :is(th, td) { text-align: center; vertical-align: middle; }
+/* Material wraps Markdown tables in its own scroll container; ours is enough. */
+.md-typeset .scroll > .md-typeset__scrollwrap { margin: 0; }
+.md-typeset .scroll .md-typeset__table { margin: 0; padding: 0; }
+/* Names in the first column stay on one line; narrow screens get denser tables. */
+.md-typeset table:is(:not([class]), .ruled) tr > :first-child:not([colspan]) { white-space: nowrap; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset table:is(:not([class]), .ruled) { font-size: .62rem; }
+  .md-typeset table:is(:not([class]), .ruled) :is(th, td) { padding: .25rem .3rem; }
+}
 /* Long unbreakable values, e.g. file hashes. */
 .md-typeset table.long { font-size: .6rem; }
 
@@ -232,6 +256,14 @@ figure.listing .highlight { text-align: left; }
 .md-typeset table.bits td:nth-child(2) { font-family: var(--md-code-font-family); text-align: right; white-space: nowrap; }
 .md-typeset table.bits td:nth-child(3) { white-space: nowrap; }
 .md-typeset table.bits span { display: inline-block; padding: .1rem 0; white-space: pre; }
+@media screen and (max-width: 44.984375em) {
+  /* The label moves above its value, and the values stay right-aligned with each other. */
+  .md-typeset table.bits { font-size: .7rem; margin: .5rem 0; }
+  .md-typeset table.bits tr { display: grid; grid-template-columns: 10.8rem auto; margin-bottom: .5rem; }
+  .md-typeset table.bits th { grid-column: 1 / -1; padding: 0; }
+  .md-typeset table.bits td { padding: .1rem 0 0; }
+  .md-typeset table.bits td:nth-child(3) { padding-left: .5rem; }
+}
 span.bank1 { background: var(--bits-bank1); }
 span.bank2 { background: var(--bits-bank2); }
 span.addr { background: var(--bits-addr); }
@@ -250,9 +282,10 @@ span.pass { background: var(--bits-pass); }
 .md-typeset table.opcodes :is(th, td) { padding: 0; }
 .md-typeset table.opcodes :is(th, thead td) { height: 1.5rem; }
 .md-typeset table.opcodes tr > :first-child { width: 1.7rem; }
-.md-typeset table.opcodes a { color: var(--on-fill); display: block; padding: .4rem 0; white-space: nowrap; }
+.md-typeset table.opcodes a { color: var(--on-fill); display: block; font-weight: 700; padding: .4rem 0; white-space: nowrap; }
 .md-typeset table.opcodes a:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 .1rem var(--on-fill); outline: 0; }
-.md-typeset table.opcodes tr > :not(:first-child) { min-width: 3.2rem; }
+.md-typeset table.opcodes { min-width: 57rem; }
+.md-typeset table.opcodes.excerpt { min-width: 29rem; }
 .op-load_8b { background: var(--op-load-8b); }
 .op-load_16b { background: var(--op-load-16b); }
 .op-alu_8b { background: var(--op-alu-8b); }
@@ -280,8 +313,8 @@ span.pass { background: var(--bits-pass); }
 
 /* Definition lists are two aligned columns: register bits, legends, subsystems. */
 .md-typeset dl { column-gap: 1rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 1em 0; row-gap: .5rem; }
-.md-typeset dt { font-weight: 700; grid-column: 1; }
-.md-typeset dd { grid-column: 2; margin: 0; }
+.md-typeset dl > dt { font-weight: 700; grid-column: 1; }
+[dir] .md-typeset dl > dd { grid-column: 2; margin: 0; }
 .md-typeset dd > :first-child { margin-top: 0; }
 .md-typeset dd > :last-child { margin-bottom: 0; }
 
@@ -293,14 +326,15 @@ span.pass { background: var(--bits-pass); }
   margin: 2.4rem 0 .8rem;
   padding-top: 1.2rem;
 }
-.md-typeset .facts > dl { grid-template-columns: max-content minmax(0, 1.2fr) max-content minmax(0, 1fr); row-gap: .2rem; }
-.md-typeset .facts :is(dt, dd) { grid-column: auto; }
+.md-typeset .facts > dl { grid-template-columns: max-content minmax(0, 1.4fr) max-content minmax(0, 1fr); row-gap: .2rem; }
+[dir] .md-typeset .facts > dl > :is(dt, dd) { grid-column: auto; }
 @media screen and (max-width: 44.984375em) {
   .md-typeset .facts > dl { grid-template-columns: max-content minmax(0, 1fr); }
 }
 /* Diagrams of an entry start at the left edge, so that they line up with each other. */
 .md-typeset .tabbed-content p:has(> img[src*="assets/figures/"]),
 .md-typeset :is(h2, h3)[id^="op-"] ~ p:has(> img[src*="assets/figures/"]) { margin-inline: 0; }
+.md-typeset .tabbed-set { margin-bottom: 0; }
 .md-typeset .tabbed-labels > label { font-size: .7rem; }
 .md-typeset .cc { font-style: italic; margin-bottom: 0; }
 .md-typeset .cc + p { margin-top: .2rem; }

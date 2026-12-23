@@ -200,10 +200,10 @@ def resolve_op(category: str, targets: dict[str, str]) -> str:
     return targets.get(category) or KIND_PAGES[opcodes()["categories"][category]["kind"]]
 
 
-def opcode_table(ops: list[dict], rows=range(16), cols=range(16)) -> str:
+def opcode_table(ops: list[dict], rows=range(16), cols=range(16), css="opcodes") -> str:
     """Links are written as href="op:CATEGORY"; hooks.py turns them into relative URLs."""
     categories = opcodes()["categories"]
-    lines = ['<div class="scroll">', '<table class="opcodes">', "<thead>",
+    lines = ['<div class="scroll">', f'<table class="{css}">', "<thead>",
              "<tr><td></td>" + "".join(f'<th scope="col">x{x:x}</th>' for x in cols) + "</tr>",
              "</thead>", "<tbody>"]
     for y in rows:
@@ -222,7 +222,7 @@ def generate_tables() -> None:
     write(GENERATED / "opcode-table.html", opcode_table(data["opcodes"]))
     write(GENERATED / "cb-opcode-table.html", opcode_table(data["cb_opcodes"]))
     write(GENERATED / "opcode-table-excerpt.html",  # style guide only
-          opcode_table(data["opcodes"], rows=(0, 1, 2, 3, 12, 13), cols=range(8)))
+          opcode_table(data["opcodes"], rows=(0, 1, 2, 3, 12, 13), cols=range(8), css="opcodes excerpt"))
 
 
 def generate(force: bool = False) -> None:

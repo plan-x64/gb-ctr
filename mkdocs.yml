@@ -59,6 +59,9 @@ markdown_extensions:
   - def_list
   - footnotes
   - md_in_html
+  - smarty: # curly quotes, as in the PDF
+      smart_dashes: false
+      smart_ellipses: false
   - tables
   - toc:
       permalink: true
