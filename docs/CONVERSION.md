@@ -115,3 +115,5 @@ An SVG is displayed at exactly the size given by its file's `px-per-pt`, never s
 The layout lint accepts 9.5 to 20 px. The range has to span a factor of two because the event labels in timing diagrams are half the size of the lane labels, and the drawings must stay identical to the PDF. Each family uses the scale that brings its smallest text to about 10 px without its largest passing 20 px. Diagrams of the same family always share one scale.
 
 At 1.8, instruction diagrams with up to five M-cycle cells fit the 688 px text column at a window width of 1280 px. Longer ones scroll.
+
+- Write "pseudo-code" in captions as `<span class="nobr">pseudo-code</span>`, so that it does not break at the hyphen on phones.

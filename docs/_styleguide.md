@@ -256,7 +256,7 @@ b) `0xA000-0xFDFF`
 --8<-- "code-snippets/mbc1_rom_dump.py"
 ```
 
-<figcaption>Python pseudo-code for MBC1 ROM dumping</figcaption>
+<figcaption>Python <span class="nobr">pseudo-code</span> for MBC1 ROM dumping</figcaption>
 </figure>
 
 ## Instruction entries

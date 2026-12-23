@@ -245,5 +245,5 @@ Multicarts should be detected using the logo check described earlier, and if a m
 --8<-- "code-snippets/mbc1_rom_dump.py"
 ```
 
-<figcaption>Python pseudo-code for MBC1 ROM dumping</figcaption>
+<figcaption>Python <span class="nobr">pseudo-code</span> for MBC1 ROM dumping</figcaption>
 </figure>
