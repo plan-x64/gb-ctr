@@ -123,13 +123,15 @@ async ({TEXT_PX, MIN_CONTRAST, LINE_CHARS, desktop}) => {
     for (const p of all('.md-content__inner > p')) {
       if (p.querySelector('img, br')) continue;
       const top = p.getBoundingClientRect().top, height = parseFloat(getComputedStyle(p).lineHeight);
-      const perLine = [], range = document.createRange();
+      const perLine = [], spaces = [], range = document.createRange();
       const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
       for (let node; node = walker.nextNode();)
         for (const word of node.data.matchAll(/\S+\s*/g)) {
           range.setStart(node, word.index); range.setEnd(node, word.index + word[0].trim().length);
           const r = range.getBoundingClientRect(), line = Math.floor((r.top + r.height / 2 - top) / height);
-          perLine[line] = (perLine[line] || 0) + word[0].length;
+          // The space that ends a line is not visible, so it does not count
+          perLine[line] = (perLine[line] || 0) + (spaces[line] || 0) + word[0].trim().length;
+          spaces[line] = word[0].length - word[0].trim().length;
         }
       lengths.push(...perLine.slice(0, -1));
     }
