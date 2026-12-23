@@ -38,7 +38,7 @@
   --md-accent-fg-color: #dc143c;
   --md-code-bg-color: #f5f6f8;
   --rule: #3b3f45;
-  --unimpl: #d3d3d3;
+  --unimpl: #0000002c; /* #d3d3d3 on white; translucent so scroll shadows show through */
   --gbc: #ffffed;
   --caveat-bg: #ffe4e1;
   --speculation-bg: #f0ffff;
@@ -56,7 +56,7 @@
   --md-accent-fg-color: #ff8a9d;
   --md-code-bg-color: #14181f;
   --rule: #7c8594;
-  --unimpl: #5a606b;
+  --unimpl: #969dad80; /* #5a606b on the page background */
   --gbc: #4a4726;
   --caveat-bg: #3f1d28;
   --speculation-bg: #1b3044;
@@ -80,7 +80,7 @@
 .md-typeset code { font-size: 1em; }
 .md-typeset :not(pre) > code { background: none; padding: 0; color: inherit; }
 .md-typeset a > code { color: inherit; }
-.md-typeset pre > code { font-size: .75rem; line-height: 1.45; }
+.md-typeset pre > code { --card: var(--md-code-bg-color); font-size: .75rem; line-height: 1.45; }
 .md-typeset :is(h1, h2, h3, h4) code { font-size: 1.04em; }
 /* A sequence such as 0x0000-0x7FFF stays on one line. */
 .md-typeset :is(p, li, dd, td, th, figcaption) > code { white-space: nowrap; }
@@ -177,7 +177,7 @@ figure.listing .highlight { text-align: left; }
 /* Everything that scrolls sideways shows a shadow at the edge with hidden content. */
 .md-typeset .scroll, .md-typeset p:has(> img[src*="assets/figures/"]) { scrollbar-width: thin; }
 /* extra.js sets .scrolls. Shading every box leaves faint lines at fractional edges. */
-.md-typeset .scrolls {
+.md-typeset .scrolls, .md-typeset pre > code.scrolls {
   background-image:
     linear-gradient(to right, var(--card) 40%, transparent),
     linear-gradient(to left, var(--card) 40%, transparent),
@@ -249,6 +249,7 @@ figure.listing .highlight { text-align: left; }
 .md-typeset :is(td.unimpl, td.unmapped) { background: var(--unimpl); }
 
 /* Physical address mapping (MBC chapters): no line between the first two header rows. */
+.md-typeset table.addrmap tr:nth-child(-n + 2) > * { vertical-align: bottom; }
 .md-typeset table.addrmap tr:first-child > * { border-bottom: 0; padding-bottom: 0; }
 
 /* Worked examples with coloured bit groups, and other tables without lines. */
@@ -344,4 +345,8 @@ span.pass { background: var(--bits-pass); }
 /* On narrow screens the copy button covers the end of the first code line. */
 @media screen and (max-width: 44.984375em) {
   .md-typeset pre > :is(.md-clipboard, .md-code__nav) { display: none; }
+  .md-typeset pre > code { font-size: .7rem; }
 }
+
+/* Hyphenated words that must not break, such as pseudo-code. */
+.md-typeset .nobr { white-space: nowrap; }
