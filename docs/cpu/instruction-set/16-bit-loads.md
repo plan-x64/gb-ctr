@@ -67,6 +67,15 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 5 in the original document"
+
+    **Wrong:** the "Simple" timing diagram shows the two writes in the wrong order: SPH in M4 and SPL in M5.
+    { #bug-5 }
+
+    **Probably correct:** SPL in M4 and SPH in M5, as in the "Detailed" diagram and both listings.
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     ![Simple timing of LD (nn), SP](../../assets/figures/instruction-timing/LD_nn_sp-simple.svg)

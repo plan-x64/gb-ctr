@@ -12,7 +12,25 @@ The Game Boy SoC uses two pins for the system oscillator: XI and XO. These pins 
 
 ### System clock frequency
 
+!!! suspect "Suspected bug 7 in the original document"
+
+    **Wrong:** "2<sup>22</sup> MHz" in the next paragraph has the wrong unit.
+    { #bug-7 }
+
+    **Probably correct:** 2<sup>22</sup> Hz, which is 4.194304 MHz.
+
+    The original content is left unchanged. See [all suspected bugs](../appendix/suspected-bugs.md).
+
 In DMG and MGB consoles the system oscillator circuit uses an external quartz crystal with a nominal frequency of **4.194304 MHz** (= 2<sup>22</sup> MHz = 4 MiHz) to form a Pierce oscillator circuit. This frequency is considered to be the standard frequency of a Game Boy.
+
+!!! suspect "Suspected bug 8 in the original document"
+
+    **Wrong:** the NTSC frequency of 21.447 MHz in the next paragraph, which looks like two swapped digits.
+    { #bug-8 }
+
+    **Probably correct:** 21.477 MHz. The [SNESdev Wiki](https://snes.nesdev.org/wiki/Timing) gives 945/44 MHz, or about 21.4773 MHz.
+
+    The original content is left unchanged. See [all suspected bugs](../appendix/suspected-bugs.md).
 
 In SGB the system oscillator input is directly driven by the ICD2 chip on the SGB cartridge. The clock is derived via /5 division of the main SNES / SFC clock, which has a different frequency depending on the console region (21.447 MHz NTSC, 21.281 MHz PAL). The SNES / SFC clock does not divide into 4.194304 MHz with integer division, so the clock seen by the SGB SoC is not the same as in DMG and MGB consoles. The frequency is higher, so everything is sped up by a small amount and audio has a slightly higher pitch.
 

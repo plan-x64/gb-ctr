@@ -94,6 +94,15 @@ hide:
 <figcaption markdown="span">`0xFFxx` registers: `0xFF20-0xFF3F`</figcaption>
 </figure>
 
+!!! suspect "Suspected bug 11 in the original document"
+
+    **Wrong:** the VBK register at `0xFF4F` is shown with two bits, VBK<1:0>.
+    { #bug-11 }
+
+    **Probably correct:** one bit, in bit 0. The Game Boy Color has two video RAM banks, and Pan Docs says that only bit 0 matters [[Pan Docs]](../references.md#pandocs).
+
+    The original content is left unchanged. See [all suspected bugs](suspected-bugs.md).
+
 <figure class="tbl" markdown>
 <div class="scroll">
 <table class="memmap">
@@ -114,7 +123,7 @@ hide:
 <tr><td class="gbc"><code>0xFF4C</code> ????</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF4D</code> KEY1</td><td class="gbc">KEY1_FAST</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="gbc">KEY1_EN</td></tr>
 <tr><td><code>0xFF4E</code></td><td colspan="8" class="unmapped"></td></tr>
-<tr><td class="gbc"><code>0xFF4F</code> VBK</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="gbc" colspan="2">VBK&lt;1:0&gt;</td></tr>
+<tr><td class="gbc"><code>0xFF4F</code> VBK</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="gbc suspect" colspan="2">VBK&lt;1:0&gt;</td></tr>
 <tr><td><code>0xFF50</code> BANK</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td>BOOT_OFF</td></tr>
 <tr><td class="gbc"><code>0xFF51</code> HDMA1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF52</code> HDMA2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -138,6 +147,24 @@ hide:
 <figcaption markdown="span">`0xFFxx` registers: `0xFF40-0xFF5F`</figcaption>
 </figure>
 
+!!! suspect "Suspected bug 13 in the original document"
+
+    **Wrong:** the SVBK register at `0xFF70` is shown with two bits, SVBK<1:0>.
+    { #bug-13 }
+
+    **Probably correct:** three bits, SVBK<2:0>. The Game Boy Color can select work RAM banks 1-7, which two bits cannot express [[Pan Docs]](../references.md#pandocs).
+
+    The original content is left unchanged. See [all suspected bugs](suspected-bugs.md).
+
+!!! suspect "Suspected bug 12 in the original document"
+
+    **Wrong:** the register at `0xFF69` is called BPCD.
+    { #bug-12 }
+
+    **Probably correct:** BCPD, to match its neighbours BCPS, OCPS and OCPD.
+
+    The original content is left unchanged. See [all suspected bugs](suspected-bugs.md).
+
 <figure class="tbl" markdown>
 <div class="scroll">
 <table class="memmap">
@@ -152,14 +179,14 @@ hide:
 <tr><td><code>0xFF66</code></td><td colspan="8" class="unmapped"></td></tr>
 <tr><td><code>0xFF67</code></td><td colspan="8" class="unmapped"></td></tr>
 <tr><td class="gbc"><code>0xFF68</code> BCPS</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="gbc"><code>0xFF69</code> BPCD</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="gbc suspect"><code>0xFF69</code> BPCD</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF6A</code> OCPS</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF6B</code> OCPD</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF6C</code> ????</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>0xFF6D</code></td><td colspan="8" class="unmapped"></td></tr>
 <tr><td><code>0xFF6E</code></td><td colspan="8" class="unmapped"></td></tr>
 <tr><td><code>0xFF6F</code></td><td colspan="8" class="unmapped"></td></tr>
-<tr><td class="gbc"><code>0xFF70</code> SVBK</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="gbc" colspan="2">SVBK&lt;1:0&gt;</td></tr>
+<tr><td class="gbc"><code>0xFF70</code> SVBK</td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="unmapped"></td><td class="gbc suspect" colspan="2">SVBK&lt;1:0&gt;</td></tr>
 <tr><td><code>0xFF71</code></td><td colspan="8" class="unmapped"></td></tr>
 <tr><td class="gbc"><code>0xFF72</code> ????</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td class="gbc"><code>0xFF73</code> ????</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>

@@ -61,6 +61,15 @@ bit 7-1
 bit 0
 :   **ROMB1**: Upper ROM bank register
 
+!!! suspect "Suspected bug 9 in the original document"
+
+    **Wrong:** the next paragraph calls the most significant bit of the ROM bank number "bit 9".
+    { #bug-9 }
+
+    **Probably correct:** bit 8. The bank number has 9 bits, and this document counts bits from 0. It is the ninth bit if you count from 1.
+
+    The original content is left unchanged. See [all suspected bugs](../appendix/suspected-bugs.md).
+
 The 1-bit ROMB1 register is used as the most significant bit (bit 9) of the ROM bank number when the CPU accesses the `0x4000-0x7FFF` memory area.
 
 <figure class="reg" markdown>

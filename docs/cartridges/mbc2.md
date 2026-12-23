@@ -52,6 +52,15 @@ When RAM access is disabled, all writes to the external RAM area `0xA000-0xBFFF`
 </div>
 </figure>
 
+!!! suspect "Suspected bug 10 in the original document"
+
+    **Wrong:** the description below skips bits 7-4, although the table above shows them.
+    { #bug-10 }
+
+    **Probably correct:** an entry "bit 7-4: **Unimplemented**: Ignored during writes", as for the RAMG register.
+
+    The original content is left unchanged. See [all suspected bugs](../appendix/suspected-bugs.md).
+
 bit 3-0
 :   **ROMB<3:0>**: ROM bank register<br>
     Never contains the value `0b0000`.<br>

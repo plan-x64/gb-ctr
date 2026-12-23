@@ -281,6 +281,10 @@ def check() -> int:
     admonitions = len(re.findall(r"^ *!!! (?:caveat|speculation|warning)\b", text, re.M))
     report("admonitions", admonitions == 20, f"{admonitions} of 20")
 
+    marked = sorted(re.findall(r"\{ #bug-(\d+) \}", text), key=int)
+    listed = re.findall(r"^\| \[Bug (\d+)\]", text, re.M)
+    report("suspected bugs", marked == listed, f"{len(marked)} marked on pages, {len(listed)} in the appendix")
+
     expected = Counter(plain(c["caption"]) for c in json.loads((ROOT / "tools" / "captions.json").read_text()))
     found = Counter(plain(c) for c in re.findall(r"<figcaption[^>]*>(.*?)</figcaption>", text, re.S))
     lost = list((expected - found).elements())

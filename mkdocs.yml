@@ -142,4 +142,5 @@ nav:
       - Memory map tables: appendix/memory-map.md
       - Game Boy external bus: appendix/external-bus.md
       - Chip pinouts: appendix/pinouts.md
+      - Suspected bugs: appendix/suspected-bugs.md
   - Bibliography: references.md

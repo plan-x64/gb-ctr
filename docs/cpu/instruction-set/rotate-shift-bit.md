@@ -377,11 +377,20 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 1 in the original document"
+
+    **Wrong:** neither listing rotates anything. `from_bits(7..1=B[7..1], 0=b0)` puts every bit back where it was, so the register never changes.
+    { #bug-1 }
+
+    **Probably correct:** `from_bits(7=b0, 6..0=B[7..1])`, as in [RRC (HL)](#op-RRC_hl) and [RRCA](#op-RRCA).
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     ![Simple timing of RRC r](../../assets/figures/instruction-timing/RRC_r-simple.svg)
 
-    ```python
+    ```python hl_lines="6"
     opcode = read_memory(addr=PC); PC = PC + 1
     if opcode == 0xCB: # CB prefix
       opcode = read_memory(addr=PC); PC = PC + 1
@@ -398,7 +407,7 @@ Flags
 
     ![Detailed timing of RRC r](../../assets/figures/instruction-timing/RRC_r-detailed.svg)
 
-    ```python
+    ```python hl_lines="8"
     # M2
     if IR == 0xCB:
       cb_mode = 1
@@ -826,11 +835,20 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 2 in the original document"
+
+    **Wrong:** the "Simple" listing never writes the result back to memory, and it sets the zero flag from the B register instead of the result.
+    { #bug-2 }
+
+    **Probably correct:** `write_memory(addr=HL, data=result)` instead of `data = result`, and `flags.Z = 1 if result == 0 else 0`, as in the "Detailed" listing.
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     ![Simple timing of SLA (HL)](../../assets/figures/instruction-timing/SLA_hl-simple.svg)
 
-    ```python
+    ```python hl_lines="8 9"
     opcode = read_memory(addr=PC); PC = PC + 1
     if opcode == 0xCB: # CB prefix
       opcode = read_memory(addr=PC); PC = PC + 1
@@ -955,11 +973,20 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 3 in the original document"
+
+    **Wrong:** both listings set bit 7 to 0, although the text says that bit 7 retains its value. The "Simple" listing also never writes the result back to memory.
+    { #bug-3 }
+
+    **Probably correct:** `from_bits(7=data[7], 6..0=data[7..1])` in "Simple" and `from_bits(7=Z[7], 6..0=Z[7..1])` in "Detailed", as in [SRA r](#op-SRA_r). In "Simple", `write_memory(addr=HL, data=result)` instead of `data = result`.
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     ![Simple timing of SRA (HL)](../../assets/figures/instruction-timing/SRA_hl-simple.svg)
 
-    ```python
+    ```python hl_lines="7 8"
     opcode = read_memory(addr=PC); PC = PC + 1
     if opcode == 0xCB: # CB prefix
       opcode = read_memory(addr=PC); PC = PC + 1
@@ -978,7 +1005,7 @@ Flags
 
     ![Detailed timing of SRA (HL)](../../assets/figures/instruction-timing/SRA_hl-detailed.svg)
 
-    ```python
+    ```python hl_lines="10"
     # M2
     if IR == 0xCB:
       cb_mode = 1

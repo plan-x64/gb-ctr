@@ -497,6 +497,15 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 6 in the original document"
+
+    **Wrong:** in the "Detailed" listing, the comment for the cc=false case says `# M3`.
+    { #bug-6 }
+
+    **Probably correct:** `# M3/M1`, because the next instruction is fetched in that cycle, as in [JR cc, e](#op-JR_cc).
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     _cc=true_
@@ -530,7 +539,7 @@ Flags
 
     ![Detailed timing of RET cc when the condition is false](../../assets/figures/instruction-timing/RET_cc-detailed-false.svg)
 
-    ```python
+    ```python hl_lines="13"
     # M2
     if IR == 0xC0: # example: RET NZ
       if !flags.Z: # cc=true

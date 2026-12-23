@@ -4,6 +4,8 @@ How to turn the Typst chapters into the pages of this site. Every component has 
 
 **No content is added, corrected or dropped.** Carry over typos, `TODO` placeholders and empty stub chapters unchanged.
 
+**Suspected bugs are marked, not fixed.** Put a `!!! suspect` box with a `{ #bug-N }` id next to the problem, mark code lines with `hl_lines` and table cells with the `suspect` class, and add a row to `appendix/suspected-bugs.md`. `mise run check` compares the two.
+
 ## Workflow
 
 | Task | Command |

@@ -757,6 +757,15 @@ Flags
 
 </div>
 
+!!! suspect "Suspected bug 4 in the original document"
+
+    **Wrong:** the "Detailed" listing ends without fetching the next instruction.
+    { #bug-4 }
+
+    **Probably correct:** a last line `IR, intr = fetch_cycle(addr=PC); PC = PC + 1` in M3/M1, as in [SUB n](#op-SUB_n) and in the timing diagram.
+
+    The original content is left unchanged. See [all suspected bugs](../../appendix/suspected-bugs.md).
+
 === "Simple"
 
     ![Simple timing of CP n](../../assets/figures/instruction-timing/CP_n-simple.svg)

@@ -392,3 +392,50 @@ span.pass { background: var(--bits-pass); }
   .md-nav--primary .md-nav .md-nav__link { padding-block: .4rem; }
   .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link { font-weight: 700; }
 }
+
+/* --- Suspected bugs ------------------------------------------------------ */
+
+/* Notes about mistakes in the original document. Striped, so that they can't be
+   mistaken for the document's own caveats and warnings. */
+:root { --suspect: #f5b800; --suspect-bg: #fff7d6; }
+[data-md-color-scheme="slate"] { --suspect-bg: #292208; }
+.md-typeset .admonition.suspect {
+  background: var(--suspect-bg);
+  border: .15rem solid var(--suspect);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--md-default-fg-color);
+  font-size: inherit;
+  padding: 0 .8rem;
+}
+.md-typeset .admonition.suspect::before {
+  background: repeating-linear-gradient(-45deg, var(--suspect) 0 .5rem, #111 .5rem 1rem);
+  content: "";
+  display: block;
+  height: .5rem;
+  margin: 0 -.8rem;
+}
+.md-typeset .suspect > .admonition-title {
+  background: #111;
+  border: 0;
+  border-radius: 0;
+  color: var(--suspect);
+  font-weight: 700;
+  margin: 0 -.8rem;
+  padding: .4rem .8rem .4rem 2.1rem;
+}
+.md-typeset .suspect > .admonition-title::before {
+  background-color: var(--suspect);
+  height: .9rem;
+  left: .8rem;
+  -webkit-mask: var(--md-admonition-icon--bug) center / contain no-repeat;
+  mask: var(--md-admonition-icon--bug) center / contain no-repeat;
+  top: 50%;
+  transform: translateY(-50%);
+  width: .9rem;
+}
+/* A link to a bug shows the whole box below the header. */
+.md-typeset .suspect > p[id] { scroll-margin-top: 7.5rem; }
+.md-typeset .suspect code { overflow-wrap: anywhere; white-space: normal; }
+.md-typeset .highlight .hll { background: var(--suspect-bg); box-shadow: .2rem 0 0 var(--suspect) inset; }
+.md-typeset table td.suspect { box-shadow: 0 0 0 .15rem var(--suspect) inset; }
