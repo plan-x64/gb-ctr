@@ -1,5 +1,6 @@
 [tools]
 typst = "0.15.1"
+uv = "0.14.0"
 
 [tasks.build]
 run = 'typst compile $(mise run -q inputs) gbctr.typ'
@@ -19,3 +20,24 @@ else
 fi
 echo "--input draft=$draft --input revision=$revision"
 '''
+
+# Website (MkDocs)
+
+[tasks.site]
+run = 'uv run mkdocs build --strict'
+
+[tasks.serve]
+run = 'uv run mkdocs serve'
+
+# Count and completeness checks; fails until every page is converted.
+[tasks.check]
+run = 'uv run python tools/gen.py --check'
+
+[tasks.shots]
+run = 'uv run --group qa python tools/shots.py'
+
+[tasks.lint]
+run = 'uv run --group qa python tools/lint_layout.py'
+
+[tasks.gallery]
+run = 'uv run --group qa python tools/gallery.py'
