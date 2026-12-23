@@ -1,6 +1,5 @@
 # Timing data for the instruction diagrams, one table per op id, in the order of the pages.
 # Labels are Typst markup; "U" means unknown.
-# Not complete yet: covers the converted pages and the style guide samples.
 
 [LD_r_r]
 duration = 1
@@ -173,6 +172,384 @@ idu_op = ["HL ← HL + 1", "PC ← PC + 1"]
 alu_op = ["U", "U"]
 misc_op = ["U", "U"]
 
+[LD_rr_nn]
+duration = 3
+mem_rw = ["opcode", "R: lsb `nn`", "R: msb `nn`"]
+addr = ["PC", "PC", "PC"]
+data = ["Z ← mem", "W ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "U", "`rr` ← WZ"]
+
+[LD_nn_sp]
+duration = 5
+mem_rw = ["opcode", "R: Z", "R: W", "W: SPH", "W: SPL"]
+addr = ["PC", "PC", "WZ", "WZ", "PC"]
+data = ["Z ← mem", "W ← mem", "mem ← SPL", "mem ← SPH", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "WZ ← WZ + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U", "U"]
+misc_op = ["U", "U", "U", "U", "U"]
+
+[LD_sp_hl]
+duration = 2
+mem_rw = ["opcode", "U"]
+addr = ["HL", "PC"]
+data = ["U", "IR ← mem"]
+idu_op = ["SP ← HL", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[PUSH_rr]
+duration = 4
+mem_rw = ["opcode", "U", "W: msb `rr`", "W: lsb `rr`"]
+addr = ["SP", "SP", "SP", "PC"]
+data = ["U", "mem ← msb `rr`", "mem ← lsb `rr`", "IR ← mem"]
+idu_op = ["SP ← SP - 1", "SP ← SP - 1", "SP ← SP", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[POP_rr]
+duration = 3
+mem_rw = ["opcode", "R: lsb `rr`", "R: msb `rr`"]
+addr = ["SP", "SP", "PC"]
+data = ["Z ← mem", "W ← mem", "IR ← mem"]
+idu_op = ["SP ← SP + 1", "SP ← SP + 1", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "U", "`rr` ← WZ"]
+
+[LD_hl_sp_e]
+duration = 3
+mem_rw = ["opcode", "R: `e`", "U"]
+addr = ["PC", '#hex("0000")', "PC"]
+data = ["Z ← mem", "U", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "L ← SPL + Z", "H ← SPH +#sub[c] adj"]
+misc_op = ["U", "U", "U"]
+
+[ADD_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A + `r`"]
+misc_op = ["U"]
+
+[ADD_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A + Z"]
+misc_op = ["U", "U"]
+
+[ADD_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A + Z"]
+misc_op = ["U", "U"]
+
+[ADC_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A +#sub[c] `r`"]
+misc_op = ["U"]
+
+[ADC_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A +#sub[c] Z"]
+misc_op = ["U", "U"]
+
+[ADC_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A +#sub[c] Z"]
+misc_op = ["U", "U"]
+
+[SUB_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A - `r`"]
+misc_op = ["U"]
+
+[SUB_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A - Z"]
+misc_op = ["U", "U"]
+
+[SUB_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A - Z"]
+misc_op = ["U", "U"]
+
+[SBC_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A -#sub[c] `r`"]
+misc_op = ["U"]
+
+[SBC_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A -#sub[c] Z"]
+misc_op = ["U", "U"]
+
+[SBC_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A -#sub[c] Z"]
+misc_op = ["U", "U"]
+
+[CP_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A - `r`"]
+misc_op = ["U"]
+
+[CP_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A - Z"]
+misc_op = ["U", "U"]
+
+[CP_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A - Z"]
+misc_op = ["U", "U"]
+
+[INC_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["`r` ← `r` + 1"]
+misc_op = ["U"]
+
+[INC_hl]
+duration = 3
+mem_rw = ["opcode", "R: data", "W: data"]
+addr = ["HL", "HL", "PC"]
+data = ["Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["U", "U", "PC ← PC + 1"]
+alu_op = ["U", "mem ← Z + 1", "U"]
+misc_op = ["U", "U", "U"]
+
+[DEC_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["`r` ← `r` - 1"]
+misc_op = ["U"]
+
+[DEC_hl]
+duration = 3
+mem_rw = ["opcode", "R: data", "W: data"]
+addr = ["HL", "HL", "PC"]
+data = ["Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["U", "U", "PC ← PC + 1"]
+alu_op = ["U", "mem ← Z - 1", "U"]
+misc_op = ["U", "U", "U"]
+
+[AND_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A and `r`"]
+misc_op = ["U"]
+
+[AND_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A and Z"]
+misc_op = ["U", "U"]
+
+[AND_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A and Z"]
+misc_op = ["U", "U"]
+
+[OR_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A or `r`"]
+misc_op = ["U"]
+
+[OR_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A or Z"]
+misc_op = ["U", "U"]
+
+[OR_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A or Z"]
+misc_op = ["U", "U"]
+
+[XOR_r]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A xor `r`"]
+misc_op = ["U"]
+
+[XOR_hl]
+duration = 2
+mem_rw = ["opcode", "R: data"]
+addr = ["HL", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "A ← A xor Z"]
+misc_op = ["U", "U"]
+
+[XOR_n]
+duration = 2
+mem_rw = ["opcode", "R: `n`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "A ← A xor Z"]
+misc_op = ["U", "U"]
+
+[CCF]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["cf ← not cf"]
+misc_op = ["U"]
+
+[SCF]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["cf ← 1"]
+misc_op = ["U"]
+
+[DAA]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← A + adj"]
+misc_op = ["U"]
+
+[CPL]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← not A"]
+misc_op = ["U"]
+
+[INC_rr]
+duration = 2
+mem_rw = ["opcode", "U"]
+addr = ["`rr`", "PC"]
+data = ["U", "IR ← mem"]
+idu_op = ["`rr` ← `rr` + 1", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[DEC_rr]
+duration = 2
+mem_rw = ["opcode", "U"]
+addr = ["`rr`", "PC"]
+data = ["U", "IR ← mem"]
+idu_op = ["`rr` ← `rr` - 1", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["U", "U"]
+
+[ADD_hl_rr]
+duration = 2
+mem_rw = ["opcode", "U"]
+addr = ['#hex("0000")', "PC"]
+data = ["U", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["L ← L + lsb `rr`", "H ← H +#sub[c] msb `rr`"]
+misc_op = ["U", "U"]
+
+[ADD_sp_e]
+duration = 4
+mem_rw = ["opcode", "R: `e`", "U", "U"]
+addr = ["PC", '#hex("0000")', '#hex("0000")', "PC"]
+data = ["Z ← mem", "ALU", "ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "Z ← SPL + Z", "W ← SPH +#sub[c] adj", "U"]
+misc_op = ["U", "U", "U", "SP ← WZ"]
+
 [RLCA]
 duration = 1
 mem_rw = ["opcode"]
@@ -180,6 +557,249 @@ addr = ["PC"]
 data = ["IR ← mem"]
 idu_op = ["PC ← PC + 1"]
 alu_op = ["A ← rlc A"]
+misc_op = ["U"]
+
+[RRCA]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← rrc A"]
+misc_op = ["U"]
+
+[RLA]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← rl A"]
+misc_op = ["U"]
+
+[RRA]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["A ← rr A"]
+misc_op = ["U"]
+
+[RLC_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← rlc `r`"]
+misc_op = ["U", "U"]
+
+[RLC_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← rlc Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[RRC_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← rrc `r`"]
+misc_op = ["U", "U"]
+
+[RRC_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← rrc Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[RL_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← rl `r`"]
+misc_op = ["U", "U"]
+
+[RL_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← rl Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[RR_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← rr `r`"]
+misc_op = ["U", "U"]
+
+[RR_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← rr Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[SLA_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← sla `r`"]
+misc_op = ["U", "U"]
+
+[SLA_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← sla Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[SRA_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← sra `r`"]
+misc_op = ["U", "U"]
+
+[SRA_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← sra Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[SWAP_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← swap `r`"]
+misc_op = ["U", "U"]
+
+[SWAP_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← swap Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[SRL_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← srl `r`"]
+misc_op = ["U", "U"]
+
+[SRL_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← srl Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[BIT_b_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "bit `b`, `r`"]
+misc_op = ["U", "U"]
+
+[BIT_b_hl]
+duration = 3
+mem_rw = ["CB prefix", "opcode", "R: data"]
+addr = ["PC", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "bit `b`, Z"]
+misc_op = ["U", "U", "U"]
+
+[RES_b_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← res `b`, `r`"]
+misc_op = ["U", "U"]
+
+[RES_b_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← res `b`, Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[SET_b_r]
+duration = 2
+mem_rw = ["CB prefix", "opcode"]
+addr = ["PC", "PC"]
+data = ["IR ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "`r` ← set `b`, `r`"]
+misc_op = ["U", "U"]
+
+[SET_b_hl]
+duration = 4
+mem_rw = ["CB prefix", "opcode", "R: data", "W: data"]
+addr = ["PC", "HL", "HL", "PC"]
+data = ["IR ← mem", "Z ← mem", "mem ← ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "U", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "mem ← set `b`, Z", "U"]
+misc_op = ["U", "U", "U", "U"]
+
+[JP]
+duration = 4
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)", "U"]
+addr = ["PC", "PC", '#hex("0000")', "PC"]
+data = ["Z ← mem", "W ← mem", "U", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "PC ← WZ", "U"]
+
+[JP_hl]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["HL"]
+data = ["IR ← mem"]
+idu_op = ["PC ← HL + 1"]
+alu_op = ["U"]
 misc_op = ["U"]
 
 [JP_cc.cc_true]
@@ -199,3 +819,129 @@ data = ["Z ← mem", "W ← mem", "IR ← mem"]
 idu_op = ["PC ← PC + 1", "PC ← PC + 1", "PC ← PC + 1"]
 alu_op = ["U", "U", "U"]
 misc_op = ["U", "cc check", "U"]
+
+[JR]
+duration = 3
+mem_rw = ["opcode", "R: `e`", "U"]
+addr = ["PC", "PCH", "WZ"]
+data = ["Z ← mem", "ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "W ← adj PCH", "PC ← WZ + 1"]
+alu_op = ["U", "Z ← PCL + Z", "U"]
+misc_op = ["U", "U", "U"]
+
+[JR_cc.cc_true]
+duration = 3
+mem_rw = ["opcode", "R: `e`", "U"]
+addr = ["PC", "PCH", "WZ"]
+data = ["Z ← mem", "ALU", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "W ← adj PCH", "PC ← WZ + 1"]
+alu_op = ["U", "Z ← PCL + Z", "U"]
+misc_op = ["cc check", "U", "U"]
+
+[JR_cc.cc_false]
+duration = 2
+mem_rw = ["opcode", "R: `e`"]
+addr = ["PC", "PC"]
+data = ["Z ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["cc check", "U"]
+
+[CALL]
+duration = 6
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)", "U", "W: msb(PC#sub[0]+3)", "W: lsb(PC#sub[0]+3)"]
+addr = ["PC", "PC", "SP", "SP", "SP", "PC"]
+data = ["Z ← mem", "W ← mem", "U", "mem ← PCH", "mem ← PCL", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "SP ← SP - 1", "SP ← SP - 1", "SP ← SP", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U", "U", "U"]
+misc_op = ["U", "U", "U", "U", "PC ← WZ", "U"]
+
+[CALL_cc.cc_true]
+duration = 6
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)", "U", "W: msb(PC#sub[0]+3)", "W: lsb(PC#sub[0]+3)"]
+addr = ["PC", "PC", "SP", "SP", "SP", "PC"]
+data = ["Z ← mem", "W ← mem", "U", "mem ← PCH", "mem ← PCL", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "SP ← SP - 1", "SP ← SP - 1", "SP ← SP", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U", "U", "U"]
+misc_op = ["U", "cc check", "U", "U", "PC ← WZ", "U"]
+
+[CALL_cc.cc_false]
+duration = 3
+mem_rw = ["opcode", "R: lsb(`nn`)", "R: msb(`nn`)"]
+addr = ["PC", "PC", "PC"]
+data = ["Z ← mem", "W ← mem", "IR ← mem"]
+idu_op = ["PC ← PC + 1", "PC ← PC + 1", "PC ← PC + 1"]
+alu_op = ["U", "U", "U"]
+misc_op = ["U", "cc check", "U"]
+
+[RET]
+duration = 4
+mem_rw = ["opcode", "R: lsb(PC)", "R: msb(PC)", "U"]
+addr = ["SP", "SP", '#hex("0000")', "PC"]
+data = ["Z ← mem", "W ← mem", "U", "IR ← mem"]
+idu_op = ["SP ← SP + 1", "SP ← SP + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "PC ← WZ", "U"]
+
+[RET_cc.cc_true]
+duration = 5
+mem_rw = ["opcode", "U", "R: lsb(PC)", "R: msb(PC)", "U"]
+addr = ['#hex("0000")', "SP", "SP", '#hex("0000")', "PC"]
+data = ["U", "Z ← mem", "W ← mem", "U", "IR ← mem"]
+idu_op = ["U", "SP ← SP + 1", "SP ← SP + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U", "U"]
+misc_op = ["cc check", "U", "U", "PC ← WZ", "U"]
+
+[RET_cc.cc_false]
+duration = 2
+mem_rw = ["opcode", "U"]
+addr = ['#hex("0000")', "PC"]
+data = ["U", "IR ← mem"]
+idu_op = ["U", "PC ← PC + 1"]
+alu_op = ["U", "U"]
+misc_op = ["cc check", "U"]
+
+[RETI]
+duration = 4
+mem_rw = ["opcode", "R: lsb(PC)", "R: msb(PC)", "U"]
+addr = ["SP", "SP", '#hex("0000")', "PC"]
+data = ["Z ← mem", "W ← mem", "U", "IR ← mem"]
+idu_op = ["SP ← SP + 1", "SP ← SP + 1", "U", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "PC ← WZ, IME ← 1", "U"]
+
+[RST]
+duration = 4
+mem_rw = ["opcode", "U", "W: msb PC", "W: lsb PC"]
+addr = ["SP", "SP", "SP", "PC"]
+data = ["U", "mem ← PCH", "mem ← PCL", "IR ← mem"]
+idu_op = ["SP ← SP - 1", "SP ← SP - 1", "SP ← SP", "PC ← PC + 1"]
+alu_op = ["U", "U", "U", "U"]
+misc_op = ["U", "U", "PC ← addr", "U"]
+
+[DI]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["U"]
+misc_op = ["IME ← 0"]
+
+[EI]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["U"]
+misc_op = ["IME ← 1"]
+
+[NOP]
+duration = 1
+mem_rw = ["opcode"]
+addr = ["PC"]
+data = ["IR ← mem"]
+idu_op = ["PC ← PC + 1"]
+alu_op = ["U"]
+misc_op = ["U"]

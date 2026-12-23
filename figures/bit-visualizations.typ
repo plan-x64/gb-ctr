@@ -107,6 +107,24 @@
   )
 ]
 
-// One #fig per call site, named after the instruction id. Phase 2a adds the remaining ones.
+// One #fig per call site, named after the instruction id.
 #fig("RLCA", rotate-shift-visualization(dir-right: false, register-label: "A register", carry: 7, register: (6, 5, 4, 3, 2, 1, 0, 7)))
+#fig("RRCA", rotate-shift-visualization(dir-right: true, register-label: "A register", carry: 0, register: (0, 7, 6, 5, 4, 3, 2, 1)))
+#fig("RLA", rotate-shift-visualization(dir-right: false, register-label: "A register", carry: 7, register: (6, 5, 4, 3, 2, 1, 0, "C")))
+#fig("RRA", rotate-shift-visualization(dir-right: true, register-label: "A register", carry: 0, register: ("C", 7, 6, 5, 4, 3, 2, 1)))
+#fig("RLC_r", rotate-shift-visualization(dir-right: false, register-label: [Register `r`], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, 7)))
+#fig("RLC_hl", rotate-shift-visualization(dir-right: false, register-label: [Data at address HL], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, 7)))
+#fig("RRC_r", rotate-shift-visualization(dir-right: true, register-label: [Register `r`], carry: 0, register: (0, 7, 6, 5, 4, 3, 2, 1)))
+#fig("RRC_hl", rotate-shift-visualization(dir-right: true, register-label: [Data at address HL], carry: 0, register: (0, 7, 6, 5, 4, 3, 2, 1)))
+#fig("RL_r", rotate-shift-visualization(dir-right: false, register-label: [Register `r`], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, "C")))
+#fig("RL_hl", rotate-shift-visualization(dir-right: false, register-label: [Data at address HL], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, "C")))
+#fig("RR_r", rotate-shift-visualization(dir-right: true, register-label: [Register `r`], carry: 0, register: ("C", 7, 6, 5, 4, 3, 2, 1)))
+#fig("RR_hl", rotate-shift-visualization(dir-right: true, register-label: [Data at address HL], carry: 0, register: ("C", 7, 6, 5, 4, 3, 2, 1)))
+#fig("SLA_r", rotate-shift-visualization(dir-right: false, register-label: [Register `r`], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, "0")))
+#fig("SLA_hl", rotate-shift-visualization(dir-right: false, register-label: [Data at address HL], carry: 7, register: (6, 5, 4, 3, 2, 1, 0, "0")))
+#fig("SRA_r", rotate-shift-visualization(dir-right: true, register-label: [Register `r`], carry: 0, register: (7, 7, 6, 5, 4, 3, 2, 1)))
+#fig("SRA_hl", rotate-shift-visualization(dir-right: true, register-label: [Data at address HL], carry: 0, register: (7, 7, 6, 5, 4, 3, 2, 1)))
 #fig("SWAP_r", swap-visualization(register-label: [Register `r`]))
+#fig("SWAP_hl", swap-visualization(register-label: [Data at address HL]))
+#fig("SRL_r", rotate-shift-visualization(dir-right: true, register-label: [Register `r`], carry: 0, register: ("0", 7, 6, 5, 4, 3, 2, 1)))
+#fig("SRL_hl", rotate-shift-visualization(dir-right: true, register-label: [Data at address HL], carry: 0, register: ("0", 7, 6, 5, 4, 3, 2, 1)))
