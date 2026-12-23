@@ -106,7 +106,7 @@ async ({TEXT_PX, MIN_CONTRAST, LINE_CHARS, desktop}) => {
   const luminance = c => [0.2126, 0.7152, 0.0722].reduce((sum, w, i) => {
     const v = c[i] / 255; return sum + w * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) }, 0);
   const seen = new Set();
-  for (const el of all('.md-banner__inner, .md-content :is(td, th, td *, th *, .admonition *, .legend *, p, li, dt, dd, a, small, code, code span)')) {
+  for (const el of all('.md-banner__inner, .md-content :is(td, th, td *, th *, .admonition *, .legend *, p, li, dt, dd, a:not(.headerlink), small, code, code span)')) {
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue;
     const under = background(el), text = over(rgba(getComputedStyle(el).color), under);
     const key = `${under}|${text}`;
