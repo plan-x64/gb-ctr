@@ -350,3 +350,6 @@ span.pass { background: var(--bits-pass); }
 
 /* Hyphenated words that must not break, such as pseudo-code. */
 .md-typeset .nobr { white-space: nowrap; }
+
+/* Citations such as [Pan Docs] stay on one line. */
+.md-typeset a[href*="references/#"] { white-space: nowrap; }
