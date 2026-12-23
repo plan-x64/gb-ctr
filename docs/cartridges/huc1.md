@@ -1,4 +1,3 @@
 # HuC-1 mapper chip
 
-<!-- stub -->
-*This page has not been converted yet.*
+HuC-1 supports ROM sizes up to 8 Mbit (64 banks of `0x4000` bytes), and RAM sizes up to 256 Kbit (4 banks of `0x2000` bytes). It also includes a sensor and a LED for infrared communication. The information in this section is based on my HuC-1 research.
