@@ -262,7 +262,7 @@ figure.listing .highlight { text-align: left; }
 @media screen and (max-width: 44.984375em) {
   /* The label moves above its value, and the values stay right-aligned with each other. */
   .md-typeset table.bits { font-size: .7rem; margin: .5rem 0; }
-  .md-typeset table.bits tr { display: grid; grid-template-columns: 10.8rem auto; margin-bottom: .5rem; }
+  .md-typeset table.bits tr { display: grid; grid-template-columns: 11.6rem auto; margin-bottom: .5rem; }
   .md-typeset table.bits th { grid-column: 1 / -1; padding: 0; }
   .md-typeset table.bits td { padding: .1rem 0 0; }
   .md-typeset table.bits td:nth-child(3) { padding-left: .5rem; }
